@@ -1,0 +1,53 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Force www
+RewriteCond %{HTTP_HOST} ^smartculators\.com$ [NC]
+RewriteRule ^(.*)$ https://www.smartculators.com/$1 [L,R=301]
+
+# Remove .php extension (but keep access working)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Set default page
+DirectoryIndex index.php
+
+# Disable directory browsing
+Options -Indexes
+
+# Custom 404 Page
+ErrorDocument 404 /404.html
+
+# Block access to sensitive files
+<FilesMatch "^(header|footer|config|fav)\.php$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Block hidden files (e.g. .git, .env)
+<FilesMatch "^\.">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType text/html "access plus 1 week"
+</IfModule>
+
+# Enable gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript
+</IfModule>

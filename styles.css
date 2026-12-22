@@ -1,0 +1,571 @@
+/* =======================
+   RESET & BASE STYLES
+========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8f9fa;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =======================
+   HEADER & NAVIGATION
+========================== */
+header {
+  background-color: #0f64b9;
+  padding: 10px 20px;
+  color: white;
+}
+
+.navbar {
+  background-color: #007bff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  color: white;
+  padding: 8px 12px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+nav {
+  width: 100%;
+  background: linear-gradient(to right, #007bff, #0056b3);
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline-block;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 16px;
+  transition: background 0.3s;
+}
+
+nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+/* =======================
+   DROPDOWN STYLES
+========================== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(206, 204, 204, 0.1);
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  z-index: 99;
+  border-radius: 6px;
+  padding: 10px 0;
+}
+
+.dropdown-content li a {
+  color: #333;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content li a:hover {
+  background-color: #f0f0f0;
+}
+
+.dropdown-content li strong {
+  display: block;
+  padding: 8px 16px;
+  background-color: #f7f7f7;
+  font-size: 14px;
+  color: #666;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* =======================
+   HERO SECTION
+========================== */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+/* =======================
+   FILTER BUTTONS
+========================== */
+.filter-buttons {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  background-color: #0072ff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #005fcc;
+}
+
+/* =======================
+   TOOL GRID
+========================== */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  max-width: 100%;
+  padding: 0 12px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.tool-card {
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  color: #0072ff;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid #eee;
+  word-wrap: break-word;
+}
+
+.tool-card i {
+  display: block;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  color: #0072ff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .tool-card i {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .tool-card {
+    font-size: 0.95rem;
+  }
+
+  .tool-grid {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tools-section {
+    width: 100%;
+    padding: 20px 10px;
+  }
+}
+
+/* =======================
+   CALCULATORS
+========================== */
+.calculator-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 10px;
+}
+
+.calculator {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.calculator label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.calculator input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.calculator input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.calculator input[type='date'],
+.calculator input[type='number'] {
+  margin: 10px 0;
+}
+
+.calculator button {
+  background-color: #0072ff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.calculator button:hover {
+  background-color: #005ad4;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.calc-buttons button {
+  padding: 15px;
+  font-size: 1.2rem;
+  background-color: #0072ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.calc-buttons button:hover {
+  background-color: #005ad4;
+}
+
+button.clear {
+  grid-column: span 4;
+  background-color: #dc3545;
+}
+
+button.clear:hover {
+  background-color: #c82333;
+}
+
+#age-result,
+#emi-result,
+#bmi-result {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+/* BMI calculator specific */
+#bmi-calculator .calculator input[type="number"] {
+  margin: 8px 0 15px;
+}
+
+#bmi-calculator button {
+  width: 100%;
+  padding: 12px;
+}
+
+/* =======================
+   BLOG SECTION
+========================== */
+.blog-section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  line-height: 1.7;
+}
+
+.blog-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #1e88e5;
+  text-align: center;
+}
+
+.blog-section h3 {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.blog-section h4 {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.blog-section p {
+  margin-bottom: 15px;
+}
+
+.blog-section ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+.blog-section ul li {
+  margin-bottom: 8px;
+  list-style-type: disc;
+}
+
+.blog-section table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.blog-section th,
+.blog-section td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.blog-section th {
+  background-color: #f0f8ff;
+  color: #333;
+}
+
+.blog-section img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+@media (max-width: 768px) {
+  .blog-section {
+    padding: 15px;
+  }
+
+  .blog-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .blog-section h3 {
+    font-size: 1.3rem;
+  }
+
+  .blog-section table,
+  .blog-section thead,
+  .blog-section tbody,
+  .blog-section th,
+  .blog-section td,
+  .blog-section tr {
+    display: block;
+  }
+
+  .blog-section td,
+  .blog-section th {
+    text-align: left;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .blog-section td::before,
+  .blog-section th::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: bold;
+  }
+}
+
+/* =======================
+   CONTACT SECTION
+========================== */
+.contact-section {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-section h1 {
+  font-size: 2rem;
+  color: #1e88e5;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.contact-section p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.contact-form button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background-color: #1e88e5;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #1565c0;
+}
+
+/* =======================
+   FOOTER
+========================== */
+footer {
+  background-color: #f2f2f2;
+  color: #333;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 14px;
+  border-top: 1px solid #ccc;
+}
+
+.footer-links {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #0077cc;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #005fa3;
+  text-decoration: underline;
+}
+
+footer p {
+  margin: 0;
+  color: #555;
+}
+
+
+@media (min-width: 600px) {
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    margin: 5px 12px;
+  }
+}
